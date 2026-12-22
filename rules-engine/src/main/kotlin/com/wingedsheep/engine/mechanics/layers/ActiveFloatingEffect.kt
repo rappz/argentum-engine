@@ -669,6 +669,8 @@ sealed interface SerializableModification {
          */
         val optional: Boolean = false,
         val chosenSource: com.wingedsheep.engine.handlers.effects.combat.ChosenDamageSource? = null,
+        /** Follow control changes after the choice. [redirectToId] is the fallback for a departed source. */
+        val redirectToSourceController: Boolean = false,
         val protectedRef: com.wingedsheep.engine.state.ObjectRef? = null,
         val redirectToRef: com.wingedsheep.engine.state.ObjectRef? = null,
         /**
@@ -968,7 +970,11 @@ sealed interface SerializableModification {
         val halveRoundedDown: Boolean = false,
         val maxAmount: Int? = null,
         val onPrevented: Effect? = null,
-        val reactionSourceFilter: GameObjectFilter? = null
+        val reactionSourceFilter: GameObjectFilter? = null,
+        /** Shield the whole matching part of the next simultaneous damage event. */
+        val recipientGroup: GameObjectFilter? = null,
+        val groupIncludesController: Boolean = false,
+        val gainLifeFromColors: Set<String> = emptySet()
     ) : SerializableModification
 
     /**
