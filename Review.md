@@ -1,8 +1,6 @@
-This builds on #5371. Please review that PR first. The [Commander expansion changes only](https://github.com/rappz/argentum-engine/compare/5c4fa382e...support/remaining-commander) start after its final commit.
-
 ## Scope
 
-Adds 2,505 distinct card definitions for 41 Commander products, with one implementation per card name and printing records for reprints. Commander Anthology and Commander Anthology Volume II reuse existing definitions. The two 2027 previews remain incomplete and are excluded from completion totals. Eighth Edition also gains its printed Giant Badger so the catalog distinguishes the card from the token Greensleeves creates. The 11,295 set entries cover standard-size cards, including basic lands. The 90 Planechase cards and 40 Archenemy schemes use separate games and are outside this change.
+Adds 2,504 distinct card definitions for 41 Commander products, with one implementation per card name and printing records for reprints. Commander Anthology and Commander Anthology Volume II reuse existing definitions. The two 2027 previews remain incomplete and are excluded from completion totals. Eighth Edition also gains its printed Giant Badger so the catalog distinguishes the card from the token Greensleeves creates. The 11,295 set entries cover standard-size cards, including basic lands. The 90 Planechase cards and 40 Archenemy schemes use separate games and are outside this change.
 
 ## Review guide
 
@@ -21,7 +19,7 @@ Adds 2,505 distinct card definitions for 41 Commander products, with one impleme
 | CMA | Commander Anthology | 289 | 0 |
 | CM2 | Commander Anthology Volume II | 279 | 0 |
 | ZNC | Zendikar Rising Commander | 140 | 6 |
-| CMR | Commander Legends | 531 | 134 |
+| CMR | Commander Legends | 531 | 133 |
 | KHC | Kaldheim Commander | 119 | 12 |
 | AFC | Forgotten Realms Commander | 275 | 63 |
 | MIC | Midnight Hunt Commander | 149 | 30 |
@@ -59,7 +57,7 @@ Adds 2,505 distinct card definitions for 41 Commander products, with one impleme
 | TRC | Star Trek Commander | 336 | 159 |
 | NAC | Nauctis: The Sunken Realm Commander (preview) | 3 | 2 |
 | MDC | Darkhold Destiny Commander (preview) | 1 | 1 |
-| | **Total** | **11,295** | **2,505** |
+| | **Total** | **11,295** | **2,504** |
 
 ¹ A shared card counts once, under the first product in this list that needed it. Its definition lives with its earliest supported printing.
 
@@ -67,9 +65,11 @@ Adds 2,505 distinct card definitions for 41 Commander products, with one impleme
 
 ## Verification
 
-- `just loop-gate` passed across all nine eras, SDK, tooling, rules engine, AI, game server, card validation and TypeScript. The XML reports show 46,272 passed, 23 skipped and zero failures. I used two Gradle workers and extended test timeouts after a corpus-wide check exceeded 120 seconds.
-- The client production build and all 1,683 Vitest checks passed. The gym server packaged successfully. `git diff --check` passed.
-- A Scryfall comparison found all 11,295 in-scope entries and no missing reprints or duplicate definitions for the 2,505 additions.
+- Rebased onto `21d130b59`, including #5378 and #5380. The branch reuses upstream’s Mindless Automaton and its Commander reprints.
+- After rebasing, 708 distinct JVM checks passed across the targeted runs, including reruns of all 11 updated snapshot comparisons and the AI reading audit. The tests exercise equal-price casting choices, offering, evoke, replicate, zone changes and attack history. All nine eras and the game server compiled. The client production build, 1,690 Vitest tests and `git diff --check` passed.
+- Before rebasing, `just loop-gate` passed across all nine eras, SDK, tooling, rules engine, AI, game server, card validation and TypeScript. The XML reports show 46,272 passed, 23 skipped and zero failures. I used two Gradle workers and extended test timeouts after a corpus-wide check exceeded 120 seconds.
+- The gym server packaged successfully before rebasing. The full gate was left to CI after the rebase.
+- A Scryfall comparison found all 11,295 in-scope entries and no missing reprints or duplicate definitions for the 2,504 additions.
 - Two separate backlog checks still report existing discrepancies on main. The Star Trek base set (TRK) has stale counts, and several implementation checklists are out of sync. I left unrelated checklists untouched.
 
 <details>
@@ -83,13 +83,13 @@ Families with at least 10 leaves, largest first.
 |---|---|---|---|---|---|
 | `Effect` | 424 | 13 | 115 | 27% | 45 |
 | `StaticAbility` | 236 | 0 | 88 | 37% | 32 |
-| `EventPattern` | 122 | 5 | 37 | 30% | 16 |
+| `EventPattern` | 122 | 5 | 36 | 29% | 16 |
 | `CardPredicate` | 120 | 1 | 31 | 25% | 29 |
-| `StatePredicate` | 119 | 1 | 39 | 32% | 40 |
-| `Condition` | 113 | 4 | 36 | 31% | 16 |
+| `StatePredicate` | 119 | 1 | 40 | 33% | 41 |
+| `Condition` | 113 | 4 | 37 | 32% | 15 |
 | `DynamicAmount` | 71 | 0 | 14 | 19% | 10 |
 | `ReplacementEffect` | 65 | 0 | 27 | 41% | 15 |
-| `KeywordAbility` | 50 | 1 | 1 | 2% | 26 |
+| `KeywordAbility` | 51 | 1 | 2 | 3% | 26 |
 | `EffectTarget` | 39 | 2 | 6 | 15% | 6 |
 | `ManaRestriction` | 39 | 2 | 16 | 41% | 21 |
 | `Player` | 35 | 0 | 4 | 11% | 7 |
@@ -109,17 +109,18 @@ Families with at least 10 leaves, largest first.
 | `ActivationRestriction` | 11 | 0 | 1 | 9% | 6 |
 | `SuccessCriterion` | 11 | 1 | 3 | 27% | 5 |
 | `TargetRequirement` | 11 | 1 | 0 | 0% | 3 |
-| `AttackPredicate` | 10 | 1 | 3 | 30% | 5 |
+| `AttackPredicate` | 10 | 0 | 4 | 40% | 5 |
+| `IterationSpace` | 10 | 0 | 5 | 50% | 3 |
 | `SpellCostTarget` | 10 | 0 | 3 | 30% | 3 |
 | `WardCost` | 10 | 0 | 5 | 50% | 3 |
 
-Across all families: 557 of 1930 leaves (28%) are used by 1–2 cards.
+Across all families: 566 of 1935 leaves (29%) are used by 1–2 cards.
 
 </details>
 
 ## Review notes
 
-- The AI report still marks 150 new cards as partially understood. Those gaps fall in effect families already present in the audit.
+- The AI report still marks 148 new cards as partially understood. Those gaps fall in effect families already present in the audit.
 - Name and printing coverage measures registration. Scenario tests exercise selected interactions. I did not play every card or run a live multiplayer match.
 - Commander color choices for The Prismatic Piper, Faceless One, and Clara Oswald can be supplied by the engine or inferred from deck colors. There is no dedicated browser picker. The editor's color filter can hide legal cards under special deck rules.
 - Please check simultaneous Rod of Absorption casts, the order of Hakbal's explores, Grell Philosopher copying externally granted abilities, and Forger's Foundry leaving play. The Fourth Doctor can count a historic play made through a different permission.
