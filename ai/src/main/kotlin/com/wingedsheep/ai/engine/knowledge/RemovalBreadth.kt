@@ -15,7 +15,6 @@ import com.wingedsheep.sdk.scripting.references.Player
 import com.wingedsheep.sdk.scripting.filters.unified.TargetFilter
 import com.wingedsheep.sdk.scripting.predicates.ControllerPredicate
 import com.wingedsheep.sdk.scripting.targets.TargetObject
-import com.wingedsheep.sdk.scripting.targets.TargetRequirement
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -71,7 +70,7 @@ object RemovalBreadth {
     private val onTable = ConcurrentHashMap<String, Boolean>()
 
     private fun removalSlots(card: CardDefinition): List<EffectWalker.Slot> =
-        (listOf(card.script) + card.cardFaces.map { it.script }).flatMap(EffectWalker::slots).filter { isRemoval(it.effect) }
+        (listOf(card.script) + card.cardFaces.map { it.script }).flatMap(EffectWalker::slots).filter(::isRemoval)
 
     /**
      * The breadth of one slot: the widest thing it aims across the table — a permanent target, a
@@ -106,11 +105,13 @@ object RemovalBreadth {
     }
 
     /**
-     * Whether [effect] answers something — takes a permanent away ([IntentTag.REMOVAL]) or counters
+     * Whether [slot] answers something — takes a permanent away ([IntentTag.REMOVAL]) or counters
      * a spell ([IntentTag.COUNTERSPELL]).
      */
-    fun isRemoval(effect: Effect): Boolean =
-        CardIntentAnalyzer.analyzeEffect(effect).tags.let { IntentTag.REMOVAL in it || IntentTag.COUNTERSPELL in it }
+    fun isRemoval(slot: EffectWalker.Slot): Boolean =
+        CardIntentAnalyzer.analyzeEffect(slot.effect, slot.targets).tags.let {
+            IntentTag.REMOVAL in it || IntentTag.COUNTERSPELL in it
+        }
 
     /**
      * The battlefield group a sweeper iterates or gathers: Wrath of God's "for each creature",

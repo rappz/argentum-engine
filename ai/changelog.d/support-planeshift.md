@@ -1,1 +1,1 @@
-- #TBD Bots recognize secret life bids, discard after a permanent returns to hand, and random reveals from an opponent’s hand. They check which creatures can still fight before preventing combat damage from matching sources.
+- #TBD Bots consider target restrictions when rating removal. They recognize secret life bids, discard after a permanent returns to hand, and random reveals from an opponent’s hand. They check which creatures can still fight before preventing combat damage from matching sources.

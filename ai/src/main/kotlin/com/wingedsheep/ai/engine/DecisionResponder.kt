@@ -180,7 +180,7 @@ class DecisionResponder(
                     val numeric = secret.effect.choice as? SecretChoice.Number
                     // Ranked bids can cost the chosen amount of life. Stay at the allowed floor
                     // rather than risking a lethal bid or consulting opponents' hidden numbers.
-                    val ranked = numeric != null && (numeric.highestEffect != null ||
+                    val ranked = numeric != null && (numeric.eachEffect != null || numeric.highestEffect != null ||
                         numeric.lowestEffect != null || numeric.tiedEffect != null)
                     return NumberChosenResponse(decision.id, if (ranked) decision.minValue else
                         secretChoiceRandom.nextLong(decision.minValue.toLong(), decision.maxValue.toLong() + 1).toInt())
