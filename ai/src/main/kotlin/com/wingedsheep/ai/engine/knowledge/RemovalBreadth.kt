@@ -108,10 +108,14 @@ object RemovalBreadth {
      * Whether [slot] answers something — takes a permanent away ([IntentTag.REMOVAL]) or counters
      * a spell ([IntentTag.COUNTERSPELL]).
      */
-    fun isRemoval(slot: EffectWalker.Slot): Boolean =
-        CardIntentAnalyzer.analyzeEffect(slot.effect, slot.targets).tags.let {
-            IntentTag.REMOVAL in it || IntentTag.COUNTERSPELL in it
-        }
+    fun isRemoval(slot: EffectWalker.Slot): Boolean {
+        // ChosenTargets pipelines need their slots to identify what the collection destroys
+        // (Slay). For direct moves, keep the zone-independent read so ofSlot can distinguish
+        // graveyard-only removal (Coffin Purge) from a card with no removal at all.
+        val targets = if (TargetPolarityAnalyzer.allChosenTargets(slot.effect).isEmpty()) emptyList() else slot.targets
+        val tags = CardIntentAnalyzer.analyzeEffect(slot.effect, targets).tags
+        return IntentTag.REMOVAL in tags || IntentTag.COUNTERSPELL in tags
+    }
 
     /**
      * The battlefield group a sweeper iterates or gathers: Wrath of God's "for each creature",
