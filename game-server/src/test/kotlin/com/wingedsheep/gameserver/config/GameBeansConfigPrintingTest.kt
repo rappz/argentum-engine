@@ -24,6 +24,12 @@ class GameBeansConfigPrintingTest : FunSpec({
     val cardRegistry = config.cardRegistry()
     val printingRegistry = config.printingRegistry(cardRegistry)
 
+    test("Fact or Fiction registers Invasion 57 among its authored printings") {
+        val original = printingRegistry.getPrinting("INV", "57").shouldNotBeNull()
+        original.name shouldBe "Fact or Fiction"
+        printingRegistry.printingsOf(original.name).map { it.ref } shouldContain original.ref
+    }
+
     test("ECL canonical printing is stamped with the set release date") {
         // Dawnhand Dissident ships a plain printing (#98) plus a showcase/borderless variant.
         // The synthesised canonical printing must inherit ECL's release date from the stamp.

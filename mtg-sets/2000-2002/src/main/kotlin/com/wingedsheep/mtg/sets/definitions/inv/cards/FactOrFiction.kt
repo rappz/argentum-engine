@@ -25,6 +25,7 @@ val FactOrFiction = card("Fact or Fiction") {
 
     metadata {
         rarity = Rarity.UNCOMMON
+        collectorNumber = "57"
         artist = "Terese Nielsen"
         imageUri = "https://cards.scryfall.io/normal/front/7/f/7fd4d018-dcf3-4439-8445-02d66e44f7d3.jpg?1562920780"
     }
