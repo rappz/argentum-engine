@@ -5,6 +5,7 @@ import com.wingedsheep.sdk.dsl.Effects
 import com.wingedsheep.sdk.dsl.Targets
 import com.wingedsheep.sdk.dsl.card
 import com.wingedsheep.sdk.model.Rarity
+import com.wingedsheep.sdk.scripting.effects.CardSource
 import com.wingedsheep.sdk.scripting.filters.unified.TargetFilter
 
 /**
@@ -39,8 +40,10 @@ val CrosisSCharm = card("Crosis's Charm") {
                 effect = Effects.ReturnToHand(t)
             }
             mode("Destroy target nonblack creature. It can't be regenerated") {
-                val t = target(TargetFilter.Creature.notColor(Color.BLACK))
-                effect = Effects.Destroy(t, noRegenerate = true)
+                target(TargetFilter.Creature.notColor(Color.BLACK))
+                effect = Effects.Pipeline {
+                    destroy(gather(CardSource.ChosenTargets), noRegenerate = true)
+                }
             }
             mode("Destroy target artifact") {
                 val t = target(TargetFilter.Artifact)
