@@ -134,6 +134,8 @@ data class DelayedTriggeredAbility(
      * to exist — is dropped when the trigger fires ([carriedPipelineFor]).
      */
     val carriedCollections: Map<String, List<com.wingedsheep.engine.handlers.CapturedObjectBinding>> = emptyMap(),
+    /** Check the captured zone identities before putting this step trigger on the stack. */
+    val onlyIfCardsRemain: Boolean = false,
     /**
      * Copiable values of departed objects the delayed effect copies, frozen when it was scheduled
      * ("when this dies, … create a token that's a copy of it at the beginning of the next end step"

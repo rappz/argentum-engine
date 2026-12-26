@@ -1255,7 +1255,8 @@ object CardLinter {
                     val slot = (element["slot"] as? JsonPrimitive)?.contentOrNull ?: it
                     slots.reads.add(slot to type.orEmpty())
                 }
-                if (type in slotFieldReaders) {
+                // A target spell declares its own costs, independently of the card examining it.
+                if (type in slotFieldReaders && !(type == "CastChoiceMade" && element["spell"] is JsonObject)) {
                     (element["slot"] as? JsonPrimitive)?.contentOrNull
                         ?.let { slots.reads.add(it to type.orEmpty()) }
                 }

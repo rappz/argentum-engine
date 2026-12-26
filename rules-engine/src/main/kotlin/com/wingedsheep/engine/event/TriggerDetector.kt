@@ -844,7 +844,12 @@ class TriggerDetector(
         }
         if (matching.isEmpty()) return emptyList<PendingTrigger>() to emptySet()
 
-        val triggers = matching.map { delayed ->
+        val triggers = matching.mapNotNull { delayed ->
+            val carried = delayed.carriedPipelineFor(state)
+            // Consume the scheduled step even when the last card has already left (CR 603.4).
+            if (delayed.onlyIfCardsRemain && carried?.storedCollections?.values?.any { it.isNotEmpty() } != true) {
+                return@mapNotNull null
+            }
             PendingTrigger(
                 ability = TriggeredAbility.create(
                     id = AbilityId("delayed_${delayed.id}"),
@@ -868,7 +873,7 @@ class TriggerDetector(
                     triggeringPlayerId = delayed.fireOnPlayerId,
                     capturedEntitySnapshots = delayed.capturedEntitySnapshots.ifEmpty { null }
                 ),
-                carriedPipeline = delayed.carriedPipelineFor(state)
+                carriedPipeline = carried
             )
         }
         val consumedIds = matching.filterNot { it.repeatAtEachMatchingStep }.map { it.id }.toSet()

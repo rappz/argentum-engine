@@ -6,6 +6,7 @@ import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.scripting.GameObjectFilter
 import com.wingedsheep.sdk.scripting.events.DamageType
 import com.wingedsheep.sdk.scripting.references.Player
+import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import com.wingedsheep.sdk.scripting.text.TextReplacer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -560,15 +561,20 @@ data class SourceChosenModeIs(
  * effect on "a color was chosen", `CastChoiceMade(ChoiceSlot.KICKED)` is "this spell was kicked".
  *
  * @property slot Which cast-choice slot must hold a value.
+ * @property spell Read the named spell's cost declarations at resolution instead of the source's.
  */
 @SerialName("CastChoiceMade")
 @Serializable
-data class CastChoiceMade(val slot: com.wingedsheep.sdk.scripting.ChoiceSlot) : Condition {
+data class CastChoiceMade(
+    val slot: com.wingedsheep.sdk.scripting.ChoiceSlot,
+    val spell: EffectTarget.SingleEntity? = null
+) : Condition {
     // Flag-shaped slots record "this cost was paid / this thing was declared" rather than a chosen
     // value, so "if a bargained was chosen" would read as nonsense — phrase those the way the cards
     // do. Value slots keep the generic wording.
     override val description: String = when (slot) {
-        com.wingedsheep.sdk.scripting.ChoiceSlot.KICKED -> "if this spell was kicked"
+        com.wingedsheep.sdk.scripting.ChoiceSlot.KICKED ->
+            if (spell == null) "if this spell was kicked" else "if that spell was kicked"
         // "Kicker [A] and/or [B]" (CR 702.33f) — the engine has no cost text here, so name the
         // kicker by its printed position; a card prints its own wording in `description`.
         com.wingedsheep.sdk.scripting.ChoiceSlot.FIRST_KICKER -> "if it was kicked with its first kicker"

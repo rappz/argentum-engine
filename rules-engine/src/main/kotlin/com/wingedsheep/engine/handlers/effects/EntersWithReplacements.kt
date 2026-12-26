@@ -246,6 +246,7 @@ object EntersWithReplacements {
         preEntryZone: ZoneKey? = null,
         counterTotals: MutableMap<CounterType, Int>? = null,
         grantedReplacements: List<com.wingedsheep.sdk.scripting.ReplacementEffect> = emptyList(),
+        discardedAsCostCards: List<EntityId> = emptyList(),
         only: (com.wingedsheep.sdk.scripting.ReplacementEffect) -> Boolean = { true },
     ): Pair<GameState, List<GameEvent>> {
         var newState = state
@@ -362,7 +363,8 @@ object EntersWithReplacements {
                         sourceId = entityId,
                         controllerId = controllerId,
                         xValue = xValue,
-                        totalManaSpent = totalManaSpent
+                        totalManaSpent = totalManaSpent,
+                        discardedAsCostCards = discardedAsCostCards
                     )
                     val quantity = predicateEvaluator.amounts.evaluate(
                         preEntryView(newState, entityId, preEntryZone), effect.count, context

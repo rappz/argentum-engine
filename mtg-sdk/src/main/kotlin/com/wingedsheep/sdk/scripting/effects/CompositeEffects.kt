@@ -1030,7 +1030,9 @@ data class CreateDelayedTriggerEffect(
      * any time the payer has priority while the trigger is still waiting, and removes it. Null
      * (the default): nobody can stop it. See [DelayedTriggerStopCost].
      */
-    val stopCost: DelayedTriggerStopCost? = null
+    val stopCost: DelayedTriggerStopCost? = null,
+    /** For a scheduled step, require at least one carried object to still be in its original zone. */
+    val onlyIfCardsRemain: Boolean = false
 ) : Effect {
     init {
         require(stepScope != DelayedTriggerStepScope.ANY_MAIN_PHASE || step?.isMainPhase == true) {
